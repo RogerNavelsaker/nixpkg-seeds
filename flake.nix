@@ -1,5 +1,5 @@
 {
-  description = "Nix packaging scaffold for @os-eco/seeds-cli";
+  description = "Nix package for the Seeds issue tracker";
 
   nixConfig = {
     extra-substituters = [
@@ -16,25 +16,13 @@
     ];
   };
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    bun2nix.url = "github:nix-community/bun2nix";
-    bun2nix.inputs.nixpkgs.follows = "nixpkgs";
-  };
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-  outputs = { nixpkgs, bun2nix, ... }:
+  outputs = { nixpkgs, ... }:
     let
-      systems = [
-        "x86_64-linux"
-        "aarch64-linux"
-        "x86_64-darwin"
-        "aarch64-darwin"
-      ];
+      systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f {
-        pkgs = import nixpkgs {
-          inherit system;
-          overlays = [ bun2nix.overlays.default ];
-        };
+        pkgs = import nixpkgs { inherit system; };
       });
     in {
       packages = forAllSystems ({ pkgs }: {
@@ -43,12 +31,7 @@
 
       devShells = forAllSystems ({ pkgs }: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            bun
-            pkgs.bun2nix
-            jq
-            nixfmt-rfc-style
-          ];
+          packages = with pkgs; [ cargo rustc rustfmt clippy nixfmt-rfc-style ];
         };
       });
     };
