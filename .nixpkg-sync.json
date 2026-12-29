@@ -1,5 +1,5 @@
 {
-  "kind": "github",
+  "kind": "git-head",
   "upstream": "RogerNavelsaker/seeds",
   "tag_regex": "^v[0-9]+\\.[0-9]+\\.[0-9]+$",
   "tag_prefix": "v",
