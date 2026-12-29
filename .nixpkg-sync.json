@@ -1,12 +1,12 @@
 {
-  "kind": "npm",
-  "upstream": "@os-eco/seeds-cli",
+  "kind": "github",
+  "upstream": "RogerNavelsaker/seeds",
   "tag_regex": "^v[0-9]+\\.[0-9]+\\.[0-9]+$",
   "tag_prefix": "v",
-  "version_file": "nix/package-manifest.json",
-  "version_jq": ".package.version",
-  "version_grep": "",
+  "version_file": "nix/package.nix",
+  "version_jq": "",
+  "version_grep": "version = \"([^\"]+)\"",
   "pinned_paths": [],
   "sync_script": "",
-  "bun_lock": true
+  "bun_lock": false
 }
