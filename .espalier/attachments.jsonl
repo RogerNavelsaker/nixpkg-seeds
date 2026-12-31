@@ -1,0 +1,2 @@
+{"kind":"spec","id":"suite-phase1","target":"seeds:nixpkg-seeds-944c47","role":"tracks"}
+{"kind":"plan","id":"suite-phase1-rollout","target":"seeds:nixpkg-seeds-944c47","role":"tracks"}
