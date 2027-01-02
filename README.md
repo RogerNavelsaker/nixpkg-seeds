@@ -4,7 +4,7 @@ Nix packaging for [Seeds](https://github.com/RogerNavelsaker/seeds), a git-nativ
 
 ## Package
 
-- Upstream commit: `5488e4b7aac06cb77b99f3127d82672cfcc2f0e6`
+- Upstream commit: `e9497a33a20fe74410f494ecdc3dbd61107ad635`
 - Installed binary: `seeds`
 - Build: `rustPlatform.buildRustPackage` with the upstream `Cargo.lock` and a pinned `rhizome` git dependency
 - Shell completions: bash, zsh, and fish
