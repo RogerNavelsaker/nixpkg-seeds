@@ -1,13 +1,13 @@
 { fetchFromGitHub, installShellFiles, lib, pkg-config, rustPlatform, zstd }:
 rustPlatform.buildRustPackage {
   pname = "seeds";
-  version = "0.1.0-50204111";
+  version = "0.1.0-e9497a33";
 
   src = fetchFromGitHub {
     owner = "RogerNavelsaker";
     repo = "seeds";
-    rev = "50204111942448e217e7d062cd475ae66560d72e";
-    hash = "sha256-kABkB42vmRoasskoACyKOrHMexjxLsYP2uNGFGMklKg=";
+    rev = "e9497a33a20fe74410f494ecdc3dbd61107ad635";
+    hash = "sha256-xdDLnbxyaRqYSiDj47Qk+GpzqL69t9QSDqXsg4i0060=";
   };
 
   cargoLock = {
